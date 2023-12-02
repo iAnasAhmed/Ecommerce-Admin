@@ -71,4 +71,4 @@ export async function DELETE(
     console.log('[STORE_DELETE]', error);
     return new NextResponse("Internal error", { status: 500 });
   }
-}; 
+};
