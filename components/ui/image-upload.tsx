@@ -53,7 +53,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
           </div>
         ))}
       </div>
-      <CldUploadWidget onUpload={onUpload} uploadPreset="udsln1jh">
+      <CldUploadWidget onUpload={onUpload} uploadPreset="ml_default">
         {({ open }) => {
           const onClick = () => {
             open();

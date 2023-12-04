@@ -1,7 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  image: {
-    domains: ["res.cloudinary.com"],
+  reactStrictMode: true,
+  images: {
+    domains: ['res.cloudinary.com'],
   },
 };
 
