@@ -1,73 +1,11 @@
-import { NextResponse } from "next/server";
-import { auth } from "@clerk/nextjs";
+import { NextResponse } from 'next/server';
 
-import prismadb from "@/lib/prismadb";
+import prismadb from '@/lib/prismadb';
+import { auth } from '@clerk/nextjs';
 
-export async function GET(
+export async function POST(
   req: Request,
-  { params }: { params: { colorId: string } }
-) {
-  try {
-    if (!params.colorId) {
-      return new NextResponse("Color id is required", { status: 400 });
-    }
-
-    const color = await prismadb.color.findUnique({
-      where: {
-        id: params.colorId
-      }
-    });
-
-    return NextResponse.json(color);
-  } catch (error) {
-    console.log('[COLOR_GET]', error);
-    return new NextResponse("Internal error", { status: 500 });
-  }
-};
-
-export async function DELETE(
-  req: Request,
-  { params }: { params: { colorId: string, storeId: string } }
-) {
-  try {
-    const { userId } = auth();
-
-    if (!userId) {
-      return new NextResponse("Unauthenticated", { status: 403 });
-    }
-
-    if (!params.colorId) {
-      return new NextResponse("Color id is required", { status: 400 });
-    }
-
-    const storeByUserId = await prismadb.store.findFirst({
-      where: {
-        id: params.storeId,
-        userId
-      }
-    });
-
-    if (!storeByUserId) {
-      return new NextResponse("Unauthorized", { status: 405 });
-    }
-
-    const color = await prismadb.color.delete({
-      where: {
-        id: params.colorId
-      }
-    });
-
-    return NextResponse.json(color);
-  } catch (error) {
-    console.log('[COLOR_DELETE]', error);
-    return new NextResponse("Internal error", { status: 500 });
-  }
-};
-
-
-export async function PATCH(
-  req: Request,
-  { params }: { params: { colorId: string, storeId: string } }
+  { params }: { params: { storeId: string } }
 ) {
   try {
     const { userId } = auth();
@@ -88,9 +26,8 @@ export async function PATCH(
       return new NextResponse("Value is required", { status: 400 });
     }
 
-
-    if (!params.colorId) {
-      return new NextResponse("Color id is required", { status: 400 });
+    if (!params.storeId) {
+      return new NextResponse("Store id is required", { status: 400 });
     }
 
     const storeByUserId = await prismadb.store.findFirst({
@@ -104,19 +41,39 @@ export async function PATCH(
       return new NextResponse("Unauthorized", { status: 405 });
     }
 
-    const color = await prismadb.color.update({
-      where: {
-        id: params.colorId
-      },
+    const color = await prismadb.color.create({
       data: {
         name,
-        value
+        value,
+        storeId: params.storeId
       }
     });
 
     return NextResponse.json(color);
   } catch (error) {
-    console.log('[COLOR_PATCH]', error);
+    console.log('[COLORS_POST]', error);
+    return new NextResponse("Internal error", { status: 500 });
+  }
+};
+
+export async function GET(
+  req: Request,
+  { params }: { params: { storeId: string } }
+) {
+  try {
+    if (!params.storeId) {
+      return new NextResponse("Store id is required", { status: 400 });
+    }
+
+    const colors = await prismadb.color.findMany({
+      where: {
+        storeId: params.storeId
+      }
+    });
+
+    return NextResponse.json(colors);
+  } catch (error) {
+    console.log('[COLORS_GET]', error);
     return new NextResponse("Internal error", { status: 500 });
   }
 };

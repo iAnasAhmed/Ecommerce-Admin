@@ -22,7 +22,7 @@ const ProductPage = async ({
     },
   });
 
-  
+
 
   const colors = await prismadb.color.findMany({
     where: {
