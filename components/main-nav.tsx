@@ -15,12 +15,12 @@ export function MainNav({
   const routes = [
     {
       href: `/${params.storeId}`,
-      label: 'Overview',
+      label: 'Reports',
       active: pathname === `/${params.storeId}`,
     },
     {
       href: `/${params.storeId}/billboards`,
-      label: 'Billboards',
+      label: 'Feature Image ',
       active: pathname === `/${params.storeId}/billboards`,
     },
     {
@@ -28,7 +28,7 @@ export function MainNav({
       label: 'Categories',
       active: pathname === `/${params.storeId}/categories`,
     },
-    
+
     {
       href: `/${params.storeId}/colors`,
       label: 'Colors',
