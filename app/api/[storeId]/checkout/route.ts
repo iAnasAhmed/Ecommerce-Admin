@@ -18,11 +18,12 @@ export async function POST(
   req: Request,
   { params }: { params: { storeId: string } }
 ) {
-  const { productIds } = await req.json();
+  const { productIds, quantities  } = await req.json();
 
-  if (!productIds || productIds.length === 0) {
-    return new NextResponse("Product ids are required", { status: 400 });
+  if (!productIds || productIds.length === 0 || !quantities || quantities.length !== productIds.length) {
+    return new NextResponse("Product ids and quantities are required and must match", { status: 400 });
   }
+  const line_items: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
 
   const products = await prismadb.product.findMany({
     where: {
@@ -32,13 +33,12 @@ export async function POST(
     }
   });
 
-  const line_items: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
 
-  products.forEach((product) => {
+  products.forEach((product, index) => {
     line_items.push({
-      quantity: 1,
+      quantity: quantities[index],
       price_data: {
-        currency: 'USD',
+        currency: 'AED',
         product_data: {
           name: product.name,
         },
@@ -52,7 +52,7 @@ export async function POST(
       storeId: params.storeId,
       isPaid: false,
       orderItems: {
-        create: productIds.map((productId: string) => ({
+        create: productIds.map((productId: string, ) => ({
           product: {
             connect: {
               id: productId
@@ -70,10 +70,11 @@ export async function POST(
     phone_number_collection: {
       enabled: true,
     },
-    success_url: `${process.env.FRONTEND_STORE_URL}/cart?success=1`,
-    cancel_url: `${process.env.FRONTEND_STORE_URL}/cart?canceled=1`,
+    success_url: `${process.env.FRONTEND_STORE_URL}/cart?success`,
+    cancel_url: `${process.env.FRONTEND_STORE_URL}/cart?canceled`,
     metadata: {
-      orderId: order.id
+      orderId: order.id,
+      quantities: quantities,
     },
   });
 

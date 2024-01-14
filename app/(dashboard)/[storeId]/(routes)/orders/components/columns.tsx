@@ -5,6 +5,7 @@ import { ColumnDef } from "@tanstack/react-table"
 export type OrderColumn = {
   id: string;
   phone: string;
+  quantity: number;
   address: string;
   isPaid: boolean;
   totalPrice: string;
@@ -18,9 +19,14 @@ export const columns: ColumnDef<OrderColumn>[] = [
     header: "Products",
   },
   {
+    accessorKey: "quantity",
+    header: "Quantity",
+  },
+  {
     accessorKey: "phone",
     header: "Phone",
   },
+
   {
     accessorKey: "address",
     header: "Address",
