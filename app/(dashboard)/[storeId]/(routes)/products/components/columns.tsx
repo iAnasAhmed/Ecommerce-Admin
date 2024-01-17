@@ -3,11 +3,13 @@
 import { ColumnDef } from "@tanstack/react-table"
 
 import { CellAction } from "./cell-action"
+import { Decimal } from "@prisma/client/runtime/library"
 
 export type ProductColumn = {
   id: string
   name: string;
-  price: string;
+  priceEGP: string;
+  priceAED: string;
   category: string;
   color: string;
   createdAt: string;
@@ -29,14 +31,18 @@ export const columns: ColumnDef<ProductColumn>[] = [
     header: "Featured",
   },
   {
-    accessorKey: "price",
-    header: "Price",
+    accessorKey: "priceEGP",
+    header: "Price In Egypt",
+  },
+  {
+    accessorKey: "priceAED",
+    header: "Price In AED",
   },
   {
     accessorKey: "category",
     header: "Category",
   },
-  
+
   {
     accessorKey: "color",
     header: "Color",

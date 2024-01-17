@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 
 import prismadb from "@/lib/prismadb";
-import { formatter } from "@/lib/utils";
+import { getFormatter } from "@/lib/utils";
 
 import { OrderColumn } from "./components/columns"
 import { OrderClient } from "./components/client";
@@ -28,18 +28,35 @@ const OrdersPage = async ({
     }
   });
 
-  const formattedOrders: OrderColumn[] = orders.map((item) => ({
-    id: item.id,
-    phone: item.phone,
-    quantity: item.orderItems.reduce((total, orderItem) => total + orderItem.quantity, 0),
-    address: item.address,
-    products: item.orderItems.map((orderItem) => orderItem.product.name).join(', '),
-    totalPrice: formatter.format(item.orderItems.reduce((total, item) => {
-      return total + Number(item.product.price)
-    }, 0)),
-    isPaid: item.isPaid,
-    createdAt: format(item.createdAt, 'MMMM do, yyyy'),
-  }));
+  const formattedOrders: OrderColumn[] = orders.map((item) => {
+    let totalPriceEGP = 0;
+    let totalPriceAED = 0;
+
+    item.orderItems.forEach((orderItem) => {
+      let price;
+      if (orderItem.currency === 'AED') {
+        price = Number(orderItem.product.priceAED);
+        totalPriceAED += price;
+      } else if (orderItem.currency === 'EGP') {
+        price = Number(orderItem.product.priceEGP);
+        totalPriceEGP += price;
+      } else {
+        throw new Error(`Unsupported currency: ${orderItem.currency}`);
+      }
+    });
+
+    return {
+      id: item.id,
+      phone: item.phone,
+      quantity: item.orderItems.reduce((total, orderItem) => total + orderItem.quantity, 0),
+      address: item.address,
+      products: item.orderItems.map((orderItem) => orderItem.product.name).join(', '),
+      totalPriceEGP: getFormatter('EGP').format(totalPriceEGP),
+      totalPriceAED: getFormatter('AED').format(totalPriceAED),
+      isPaid: item.isPaid,
+      createdAt: format(item.createdAt, 'MMMM do, yyyy'),
+    };
+  });
 
   return (
     <div className="flex-col">

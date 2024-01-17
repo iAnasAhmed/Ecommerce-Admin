@@ -18,7 +18,7 @@ export async function POST(
   req: Request,
   { params }: { params: { storeId: string } }
 ) {
-  const { productIds, quantities  } = await req.json();
+  const { productIds, quantities, currency  } = await req.json();
 
   if (!productIds || productIds.length === 0 || !quantities || quantities.length !== productIds.length) {
     return new NextResponse("Product ids and quantities are required and must match", { status: 400 });
@@ -32,17 +32,24 @@ export async function POST(
       }
     }
   });
-
-
   products.forEach((product, index) => {
+    let unit_amount;
+    if (currency === 'AED') {
+      unit_amount = product.priceAED.toNumber() * 100;
+    } else if (currency === 'EGP') {
+      unit_amount = product.priceEGP.toNumber() * 100;
+    } else {
+      throw new Error(`Unsupported currency: ${currency}`);
+    }
+
     line_items.push({
       quantity: quantities[index],
       price_data: {
-        currency: 'AED',
+        currency: currency,
         product_data: {
           name: product.name,
         },
-        unit_amount: product.price.toNumber() * 100
+        unit_amount: unit_amount
       }
     });
   });

@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 
 import prismadb from "@/lib/prismadb";
-import { formatter } from "@/lib/utils";
+import { getFormatter } from "@/lib/utils";
 
 import { ProductsClient } from "./components/client";
 import { ProductColumn } from "./components/columns";
@@ -29,7 +29,8 @@ const ProductsPage = async ({
     name: item.name,
     isFeatured: item.isFeatured,
     isArchived: item.isArchived,
-    price: formatter.format(item.price.toNumber()),
+    priceEGP: getFormatter('EGP').format(item.priceEGP.toNumber()),
+    priceAED: getFormatter('AED').format(item.priceAED.toNumber()),
     category: item.category.name,
     color: item.color.value,
     createdAt: format(item.createdAt, 'MMMM do, yyyy'),

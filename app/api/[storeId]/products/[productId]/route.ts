@@ -79,7 +79,7 @@ export async function PATCH(
 
     const body = await req.json();
 
-    const { name, price, categoryId, images, colorId,  isFeatured, isArchived } = body;
+    const { name, priceEGP, priceAED, categoryId, images, colorId,  isFeatured, isArchived } = body;
 
     if (!userId) {
       return new NextResponse("Unauthenticated", { status: 403 });
@@ -97,13 +97,16 @@ export async function PATCH(
       return new NextResponse("Images are required", { status: 400 });
     }
 
-    if (!price) {
-      return new NextResponse("Price is required", { status: 400 });
+    if (!priceEGP) {
+      return new NextResponse("prices is required", { status: 400 });
     }
-
+    if (!priceAED) {
+      return new NextResponse("prices is required", { status: 400 });
+    }
     if (!categoryId) {
       return new NextResponse("Category id is required", { status: 400 });
     }
+
 
     if (!colorId) {
       return new NextResponse("Color id is required", { status: 400 });
@@ -128,7 +131,8 @@ export async function PATCH(
       },
       data: {
         name,
-        price,
+        priceEGP,
+        priceAED,
         categoryId,
         colorId,
 

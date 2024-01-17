@@ -13,8 +13,12 @@ const ProductPage = async ({
     },
     include: {
       images: true,
+      
+
     }
   });
+
+
 
   const categories = await prismadb.category.findMany({
     where: {
@@ -37,6 +41,7 @@ const ProductPage = async ({
           categories={categories}
           colors={colors}
           initialData={product}
+
         />
       </div>
     </div>

@@ -8,7 +8,8 @@ export type OrderColumn = {
   quantity: number;
   address: string;
   isPaid: boolean;
-  totalPrice: string;
+  totalPriceEGP: string;
+  totalPriceAED: string;
   products: string;
   createdAt: string;
 }
@@ -32,8 +33,12 @@ export const columns: ColumnDef<OrderColumn>[] = [
     header: "Address",
   },
   {
-    accessorKey: "totalPrice",
-    header: "Total price",
+    accessorKey: "totalPriceEGP",
+    header: "Total price (EGP)",
+  },
+  {
+    accessorKey: "totalPriceAED",
+    header: "Total price (AED)",
   },
   {
     accessorKey: "isPaid",

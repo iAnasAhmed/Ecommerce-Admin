@@ -31,7 +31,8 @@ import { Checkbox } from "@/components/ui/checkbox"
 const formSchema = z.object({
   name: z.string().min(1),
   images: z.object({ url: z.string() }).array(),
-  price: z.coerce.number().min(1),
+  priceEGP: z.coerce.number().min(1),
+  priceAED: z.coerce.number().min(1),
   categoryId: z.string().min(1),
   colorId: z.string().min(1),
   isFeatured: z.boolean().default(false).optional(),
@@ -66,11 +67,11 @@ export const ProductForm: React.FC<ProductFormProps> = ({
 
   const defaultValues = initialData ? {
     ...initialData,
-    price: parseFloat(String(initialData?.price)),
+    priceEGP: 0,
+    priceAED: 0,
   } : {
     name: '',
     images: [],
-    price: 0,
     categoryId: '',
     colorId: '',
     isFeatured: false,
@@ -173,10 +174,23 @@ export const ProductForm: React.FC<ProductFormProps> = ({
             />
             <FormField
               control={form.control}
-              name="price"
+              name="priceEGP"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Price</FormLabel>
+                  <FormLabel>Price in Egypt</FormLabel>
+                  <FormControl>
+                    <Input type="number" disabled={loading} placeholder="9.99" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="priceAED"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Price in AED</FormLabel>
                   <FormControl>
                     <Input type="number" disabled={loading} placeholder="9.99" {...field} />
                   </FormControl>
