@@ -45,6 +45,11 @@ export function MainNav({
       active: pathname === `/${params.storeId}/orders`,
     },
     {
+      href: `/${params.storeId}/ordersCOD`,
+      label: 'Orders COD',
+      active: pathname === `/${params.storeId}/ordersCOD`,
+    },
+    {
       href: `/${params.storeId}/settings`,
       label: 'Settings',
       active: pathname === `/${params.storeId}/settings`,

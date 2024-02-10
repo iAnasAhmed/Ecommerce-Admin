@@ -17,6 +17,7 @@ model Store {
   products   Product[]   @relation("StoreToProduct")
   colors     Color[]     @relation("StoreToColor")
   orders     Order[]     @relation("StoreToOrder")
+  orderCods  OrderCod[]  @relation("StoreToOrderCod")
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
 }
@@ -89,17 +90,41 @@ model Order {
   @@index([storeId])
 }
 
+model OrderCod {
+  id      String @id @default(uuid())
+  storeId String
+  store   Store  @relation("StoreToOrderCod", fields: [storeId], references: [id])
+
+  orderId     String
+  orderItems  OrderItem[]
+  firstName   String      @default("")
+  lastName    String      @default("")
+  email       String      @default("")
+  country     String      @default("")
+  city        String      @default("")
+  street      String      @default("")
+  phoneNumber String      @default("")
+  quantity    Int         @default(1)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([storeId])
+}
+
 model OrderItem {
-  id        String  @id @default(uuid())
-  orderId   String
-  order     Order   @relation(fields: [orderId], references: [id])
-  productId String
-  product   Product @relation(fields: [productId], references: [id])
-  quantity  Int     @default(1)
-  currency  String
+  id         String    @id @default(uuid())
+  orderId    String?
+  order      Order?    @relation(fields: [orderId], references: [id])
+  orderCodId String?
+  orderCod   OrderCod? @relation(fields: [orderCodId], references: [id])
+  productId  String
+  product    Product   @relation(fields: [productId], references: [id])
+  quantity   Int       @default(1)
+  currency   String
 
   @@index([orderId])
   @@index([productId])
+  @@index([orderCodId]) 
 }
 
 model Color {

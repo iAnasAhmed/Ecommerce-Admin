@@ -3,9 +3,9 @@ import prismadb from "@/lib/prismadb";
 import { ProductForm } from "./components/product-form";
 
 const ProductPage = async ({
-  params
+  params,
 }: {
-  params: { productId: string, storeId: string }
+  params: { productId: string; storeId: string };
 }) => {
   const product = await prismadb.product.findUnique({
     where: {
@@ -13,20 +13,14 @@ const ProductPage = async ({
     },
     include: {
       images: true,
-      
-
-    }
+    },
   });
-
-
 
   const categories = await prismadb.category.findMany({
     where: {
       storeId: params.storeId,
     },
   });
-
-
 
   const colors = await prismadb.color.findMany({
     where: {
@@ -41,11 +35,10 @@ const ProductPage = async ({
           categories={categories}
           colors={colors}
           initialData={product}
-
         />
       </div>
     </div>
   );
-}
+};
 
 export default ProductPage;

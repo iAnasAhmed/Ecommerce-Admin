@@ -18,12 +18,11 @@ export async function POST(
   req: Request,
   { params }: { params: { storeId: string } }
 ) {
-  const { productIds, quantities, currency  } = await req.json();
+  const { productIds, quantities, currency } = await req.json();
 
   if (!productIds || productIds.length === 0 || !quantities || quantities.length !== productIds.length) {
     return new NextResponse("Product ids and quantities are required and must match", { status: 400 });
   }
-  const line_items: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
 
   const products = await prismadb.product.findMany({
     where: {
@@ -32,6 +31,8 @@ export async function POST(
       }
     }
   });
+    const line_items: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
+
   products.forEach((product, index) => {
     let unit_amount;
     if (currency === 'AED') {
@@ -69,7 +70,7 @@ export async function POST(
       }
     }
   });
-
+  
   const session = await stripe.checkout.sessions.create({
     line_items,
     mode: 'payment',
