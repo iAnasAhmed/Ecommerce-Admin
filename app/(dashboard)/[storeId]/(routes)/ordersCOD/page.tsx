@@ -24,17 +24,16 @@ const OrdersCodPage = async ({ params }: { params: { storeId: string } }) => {
   });
 
   const formattedOrders: OrderCodColumn[] = orderCods.map((item) => {
-    let totalPriceEGP = 0;
-    let totalPriceAED = 0;
+    let totalPrice = 0;
 
     item.orderItems.forEach((orderItem) => {
       let price;
       if (orderItem.currency === "AED") {
         price = Number(orderItem.product.priceAED);
-        totalPriceAED += price;
+        totalPrice += price;
       } else if (orderItem.currency === "EGP") {
         price = Number(orderItem.product.priceEGP);
-        totalPriceEGP += price;
+        totalPrice += price;
       } else {
         throw new Error(`Unsupported currency: ${orderItem.currency}`);
       }
@@ -42,22 +41,20 @@ const OrdersCodPage = async ({ params }: { params: { storeId: string } }) => {
 
     return {
       id: item.id,
-      orderId: item.orderId,
       city: item.city,
-      phoneNumber: item.phoneNumber,
+      phoneNumber: item.phoneNumber.toString(),
       quantity: item.orderItems.reduce(
         (total, orderItem) => total + orderItem.quantity,
         0
       ),
-      street: item.street,
-      firstName: item.firstName,
-      lastName: item.lastName,
+      address: item.address,
+      fullName: item.fullName,
       country: item.country,
       products: item.orderItems
         .map((orderItem) => orderItem.product.name)
         .join(", "),
-      totalPriceEGP: getFormatter("EGP").format(totalPriceEGP),
-      totalPriceAED: getFormatter("AED").format(totalPriceAED),
+        totalPrice: totalPrice.toString(),
+
       createdAt: format(item.createdAt, "MMMM do, yyyy"),
     };
   });

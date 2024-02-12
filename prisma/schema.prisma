@@ -13,13 +13,15 @@ model Store {
   name       String
   userId     String
   billboards Billboard[] @relation("StoreToBillboard")
-  categories Category[]  @relation("StoreToCategory")
-  products   Product[]   @relation("StoreToProduct")
-  colors     Color[]     @relation("StoreToColor")
-  orders     Order[]     @relation("StoreToOrder")
-  orderCods  OrderCod[]  @relation("StoreToOrderCod")
-  createdAt  DateTime    @default(now())
-  updatedAt  DateTime    @updatedAt
+  email      Emails[]    @relation("StoreToEmails")
+
+  categories Category[] @relation("StoreToCategory")
+  products   Product[]  @relation("StoreToProduct")
+  colors     Color[]    @relation("StoreToColor")
+  orders     Order[]    @relation("StoreToOrder")
+  orderCods  OrderCod[] @relation("StoreToOrderCod")
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
 }
 
 model Billboard {
@@ -91,22 +93,21 @@ model Order {
 }
 
 model OrderCod {
-  id      String @id @default(uuid())
-  storeId String
-  store   Store  @relation("StoreToOrderCod", fields: [storeId], references: [id])
-
-  orderId     String
-  orderItems  OrderItem[]
-  firstName   String      @default("")
-  lastName    String      @default("")
-  email       String      @default("")
-  country     String      @default("")
-  city        String      @default("")
-  street      String      @default("")
-  phoneNumber String      @default("")
-  quantity    Int         @default(1)
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  id         String      @id @default(uuid())
+  storeId    String
+  store      Store       @relation("StoreToOrderCod", fields: [storeId], references: [id])
+  orderItems OrderItem[]
+  totalPrice   Decimal
+  fullName    String   @default("")
+  email       String   @default("")
+  country     String   @default("")
+  city        String   @default("")
+  address     String   @default("")
+  phoneNumber Decimal
+  notes       String   @default("")
+  quantity    Int      @default(1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@index([storeId])
 }
@@ -124,7 +125,7 @@ model OrderItem {
 
   @@index([orderId])
   @@index([productId])
-  @@index([orderCodId]) 
+  @@index([orderCodId])
 }
 
 model Color {
@@ -149,4 +150,16 @@ model Image {
   updatedAt DateTime @updatedAt
 
   @@index([productId])
+}
+
+model Emails {
+  id        String   @id @default(uuid())
+  storeId   String
+  store     Store    @relation("StoreToEmails", fields: [storeId], references: [id])
+  fullName  String   @default("")
+  email     String   @default("")
+  Message   String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([storeId])
 }

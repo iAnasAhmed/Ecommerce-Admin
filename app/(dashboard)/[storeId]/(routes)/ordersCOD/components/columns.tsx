@@ -4,37 +4,17 @@ import { ColumnDef } from "@tanstack/react-table";
 
 export type OrderCodColumn = {
   id: string;
-  orderId: string;
   quantity: number;
-  firstName: string;
-  lastName: string;
-  country: string;
+  fullName: string;
   city: string;
-  street: string;
+  address: string;
   phoneNumber: string;
-  totalPriceEGP: string;
-  totalPriceAED: string;
+  totalPrice: string;
   products: string;
   createdAt: string;
 };
 
 export const columns: ColumnDef<OrderCodColumn>[] = [
-  {
-    accessorKey: "firstName",
-    header: "First Name",
-  },
-  {
-    accessorKey: "lastName",
-    header: "Last Name",
-  },
-  {
-    accessorKey: "country",
-    header: "Country",
-  },
-  {
-    accessorKey: "city",
-    header: "City",
-  },
   {
     accessorKey: "products",
     header: "Products",
@@ -43,21 +23,30 @@ export const columns: ColumnDef<OrderCodColumn>[] = [
     accessorKey: "quantity",
     header: "Quantity",
   },
+
   {
-    accessorKey: "phoneNumber",
-    header: "Phone",
+    accessorKey: "totalPrice",
+    header: "Total price ",
+  },
+  {
+    accessorKey: "createdAt",
+    header: "Created at",
+  },
+  {
+    accessorKey: "fullName",
+    header: "Full Name",
   },
 
   {
-    accessorKey: "street",
-    header: "Street",
+    accessorKey: "address",
+    header: "address",
   },
   {
-    accessorKey: "totalPriceEGP",
-    header: "Total price (EGP)",
+    accessorKey: "city",
+    header: "City",
   },
   {
-    accessorKey: "totalPriceAED",
-    header: "Total price (AED)",
+    accessorKey: "phoneNumber",
+    header: "Phone",
   },
 ];
