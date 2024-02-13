@@ -73,9 +73,9 @@ export async function POST(
     },
   });
 
-  return NextResponse.json({ orderId: orderCod.id });
+  return NextResponse.json({ orderId: orderCod.id }, { headers: corsHeaders });
 } catch (error) {
   console.error(error);
-  return new NextResponse("An error occurred while creating the order", { status: 500 });
+  return new NextResponse("An error occurred while creating the order", { status: 500, headers: corsHeaders });
 }
 };
