@@ -1,16 +1,15 @@
-import { NextResponse } from "next/server";
 import Cors from "cors";
 import { NextApiRequest, NextApiResponse } from "next";
-
 import prismadb from "@/lib/prismadb";
+
 const cors = Cors({
-  methods: ["GET", "HEAD", "POST"],
+  methods: ["POST"],
   origin: "https://ayat-ecommerce-store.vercel.app",
 });
 function runMiddleware(
   req: NextApiRequest,
   res: NextApiResponse,
-  fn: Function
+  fn: any
 ) {
   return new Promise((resolve, reject) => {
     fn(req, res, (result: any) => {
@@ -24,11 +23,10 @@ function runMiddleware(
 }
 export async function POST(
   req: NextApiRequest,
-  res: NextApiResponse,  { params }: { params: { storeId: string } }
+  res: NextApiResponse,
+  { params }: { params: { storeId: string } }
 ) {
   await runMiddleware(req, res, cors);
-
-  try {
     const {
       productIds,
       quantities,
@@ -51,10 +49,8 @@ export async function POST(
       !address ||
       !email
     ) {
-      return new NextResponse(
-        "All fields are required and product ids and quantities must match",
-        { status: 400 }
-      );
+      res.status(400).json({ message: "All fields are required and product ids and quantities must match" });
+      return;
     }
     const products = await prismadb.product.findMany({
       where: {
@@ -84,11 +80,6 @@ export async function POST(
       },
     });
 
-    return NextResponse.json({ orderId: orderCod.id });
-  } catch (error) {
-    console.error(error);
-    return new NextResponse("An error occurred while creating the order", {
-      status: 500,
-    });
+    res.status(200).json({ orderId: orderCod.id });
   }
-}
+

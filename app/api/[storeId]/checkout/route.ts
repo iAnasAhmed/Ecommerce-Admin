@@ -5,9 +5,9 @@ import { stripe } from "@/lib/stripe";
 import prismadb from "@/lib/prismadb";
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": "https://ayat-ecommerce-store.vercel.app",
   "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  "Access-Control-Allow-Headers": "Origin, X-Api-Key, X-Requested-With, Content-Type, Accept, Authorization",
 };
 
 export async function OPTIONS() {
@@ -37,16 +37,12 @@ export async function POST(
     let unit_amount;
     if (currency === 'AED') {
       unit_amount = product.priceAED.toNumber() * 100;
-    } else if (currency === 'EGP') {
-      unit_amount = product.priceEGP.toNumber() * 100;
-    } else {
-      throw new Error(`Unsupported currency: ${currency}`);
-    }
+    } ;
 
     line_items.push({
       quantity: quantities[index],
       price_data: {
-        currency: currency,
+        currency: 'AED',
         product_data: {
           name: product.name,
         },
@@ -70,7 +66,7 @@ export async function POST(
       }
     }
   });
-  
+
   const session = await stripe.checkout.sessions.create({
     line_items,
     mode: 'payment',
