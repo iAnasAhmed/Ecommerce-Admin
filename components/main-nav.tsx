@@ -18,22 +18,13 @@ export function MainNav({
       label: 'Reports',
       active: pathname === `/${params.storeId}`,
     },
-    {
-      href: `/${params.storeId}/billboards`,
-      label: 'Feature Image ',
-      active: pathname === `/${params.storeId}/billboards`,
-    },
+  
     {
       href: `/${params.storeId}/categories`,
       label: 'Categories',
       active: pathname === `/${params.storeId}/categories`,
     },
 
-    {
-      href: `/${params.storeId}/colors`,
-      label: 'Colors',
-      active: pathname === `/${params.storeId}/colors`,
-    },
     {
       href: `/${params.storeId}/products`,
       label: 'Products',
