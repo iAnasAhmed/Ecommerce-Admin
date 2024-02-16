@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import prismadb from "@/lib/prismadb";
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "http://ayat-ecommerce-store.vercel.app",
+  "Access-Control-Allow-Origin": "https://ayat-ecommerce-store.vercel.app",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Origin, Content-Type, Accept, Authorization",
 };
