@@ -32,18 +32,7 @@ const OrdersPage = async ({
     let totalPriceEGP = 0;
     let totalPriceAED = 0;
 
-    item.orderItems.forEach((orderItem) => {
-      let price;
-      if (orderItem.currency === 'AED') {
-        price = Number(orderItem.product.priceAED);
-        totalPriceAED += price;
-      } else if (orderItem.currency === 'EGP') {
-        price = Number(orderItem.product.priceEGP);
-        totalPriceEGP += price;
-      } else {
-        throw new Error(`Unsupported currency: ${orderItem.currency}`);
-      }
-    });
+    
 
     return {
       id: item.id,
