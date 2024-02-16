@@ -5,7 +5,7 @@ import { stripe } from "@/lib/stripe";
 import prismadb from "@/lib/prismadb";
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "https://ayat-ecommerce-store.vercel.app",
+  "Access-Control-Allow-Origin": "http://ayat-ecommerce-store.vercel.app",
   "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
   "Access-Control-Allow-Headers": "Origin, X-Api-Key, X-Requested-With, Content-Type, Accept, Authorization",
 };
@@ -77,8 +77,7 @@ export async function POST(
     success_url: `${process.env.FRONTEND_STORE_URL}/cart?success`,
     cancel_url: `${process.env.FRONTEND_STORE_URL}/cart?canceled`,
     metadata: {
-      orderId: order.id,
-      quantities: quantities,
+      orderId: order.id
     },
   });
 
