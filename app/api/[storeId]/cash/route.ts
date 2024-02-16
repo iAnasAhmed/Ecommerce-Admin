@@ -18,7 +18,7 @@ export async function POST(
   await OPTIONS();
 
   const {
-    productIds: [productIds],
+    productIds,
     quantities,
     fullName,
     phoneNumber,
@@ -26,7 +26,6 @@ export async function POST(
     address,
     email,
     totalPrice,
-    currency,
   } = await req.json();
 
   if (
@@ -38,8 +37,7 @@ export async function POST(
     !phoneNumber ||
     !city ||
     !address ||
-    !email
-  ) {
+    !email   ) {
     return new NextResponse(
       "All fields are required and product ids and quantities must match",
       { status: 400 }
@@ -53,6 +51,13 @@ export async function POST(
       },
     },
   });
+
+  if (products.length !== productIds.length) {
+    return new NextResponse(
+      "One or more product IDs are invalid",
+      { status: 400 }
+    );
+  }
 
   const orderCod = await prismadb.orderCod.create({
     data: {
@@ -72,10 +77,9 @@ export async function POST(
       address: address,
       email: email,
       totalPrice: totalPrice,
-      currency: currency,
     },
   });
 
-  const message = `Order placed successfully! Your order ID is ${orderCod.id}.`;
+  const message = `Order placed successfully!`;
 return NextResponse.json({ message }, { headers: corsHeaders });
 }

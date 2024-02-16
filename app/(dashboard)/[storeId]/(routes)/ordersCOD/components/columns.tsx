@@ -9,7 +9,7 @@ export type OrderCodColumn = {
   city: string;
   address: string;
   phoneNumber: string;
-  totalPrice: string;
+  totalPrice: number;
   products: string;
   createdAt: string;
 };

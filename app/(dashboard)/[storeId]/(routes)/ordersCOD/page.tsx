@@ -24,20 +24,7 @@ const OrdersCodPage = async ({ params }: { params: { storeId: string } }) => {
   });
 
   const formattedOrders: OrderCodColumn[] = orderCods.map((item) => {
-    let totalPrice = 0;
 
-    item.orderItems.forEach((orderItem) => {
-      let price;
-      if (orderItem.currency === "AED") {
-        price = Number(orderItem.product.priceAED);
-        totalPrice += price;
-      } else if (orderItem.currency === "EGP") {
-        price = Number(orderItem.product.priceEGP);
-        totalPrice += price;
-      } else {
-        throw new Error(`Unsupported currency: ${orderItem.currency}`);
-      }
-    });
 
     return {
       id: item.id,
@@ -53,7 +40,7 @@ const OrdersCodPage = async ({ params }: { params: { storeId: string } }) => {
       products: item.orderItems
         .map((orderItem) => orderItem.product.name)
         .join(", "),
-        totalPrice: totalPrice.toString(),
+        totalPrice: parseFloat(item.totalPrice.toString()),
 
       createdAt: format(item.createdAt, "MMMM do, yyyy"),
     };

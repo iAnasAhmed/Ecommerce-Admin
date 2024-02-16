@@ -10,7 +10,7 @@ const nextConfig = {
           { key: "Access-Control-Allow-Credentials", value: "true" },
           {
             key: "Access-Control-Allow-Origin",
-            value: "https://ayat-ecommerce-store.vercel.app",
+            value: "http://localhost:3000",
           },
           {
             key: "Access-Control-Allow-Methods",
