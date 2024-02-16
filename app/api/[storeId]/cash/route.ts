@@ -26,6 +26,7 @@ export async function POST(
     address,
     email,
     totalPrice,
+    currency,
   } = await req.json();
 
   if (
@@ -71,6 +72,7 @@ export async function POST(
       address: address,
       email: email,
       totalPrice: totalPrice,
+      currency: currency,
     },
   });
 
