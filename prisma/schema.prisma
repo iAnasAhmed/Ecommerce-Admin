@@ -93,21 +93,24 @@ model Order {
 }
 
 model OrderCod {
-  id         String      @id @default(uuid())
-  storeId    String
-  store      Store       @relation("StoreToOrderCod", fields: [storeId], references: [id])
-  orderItems OrderItem[]
-  totalPrice   Decimal
-  fullName    String   @default("")
-  email       String   @default("")
-  country     String   @default("")
-  city        String   @default("")
-  address     String   @default("")
+  id          String      @id @default(uuid())
+  storeId     String
+  store       Store       @relation("StoreToOrderCod", fields: [storeId], references: [id])
+  orderItems  OrderItem[]
+  totalPrice  Decimal
+  fullName    String      @default("")
+  email       String      @default("")
+  country     String      @default("")
+  city        String      @default("")
+  address     String      @default("")
   phoneNumber Decimal
-  notes       String   @default("")
-  quantity    Int      @default(1)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  apartment   Int         @default(1)
+  floor       Int         @default(1)
+  building    Int         @default(1)
+  notes       String      @default("")
+  quantity    Int         @default(1)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
 
   @@index([storeId])
 }

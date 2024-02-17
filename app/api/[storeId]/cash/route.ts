@@ -24,6 +24,9 @@ export async function POST(
     phoneNumber,
     city,
     address,
+    floor,
+    apartment,
+    building,
     email,
     totalPrice,
   } = await req.json();
@@ -37,6 +40,9 @@ export async function POST(
     !phoneNumber ||
     !city ||
     !address ||
+    !floor ||
+    !building ||
+    !apartment ||
     !email   ) {
     return new NextResponse(
       "All fields are required and product ids and quantities must match",
@@ -76,6 +82,9 @@ export async function POST(
       city: city,
       address: address,
       email: email,
+      floor: floor,
+      apartment: apartment,
+      building: building,
       totalPrice: totalPrice,
     },
   });
