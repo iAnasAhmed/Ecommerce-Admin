@@ -106,7 +106,7 @@ model OrderCod {
   phoneNumber Decimal
   apartment   Int         @default(1)
   floor       Int         @default(1)
-  building    Int         @default(1)
+  building    String      @default("")
   notes       String      @default("")
   quantity    Int         @default(1)
   createdAt   DateTime    @default(now())

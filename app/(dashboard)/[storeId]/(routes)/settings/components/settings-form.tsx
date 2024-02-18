@@ -90,14 +90,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({ initialData }) => {
           title="Store settings"
           description="Manage store preferences"
         />
-        <Button
-          disabled={loading}
-          variant="destructive"
-          size="sm"
-          onClick={() => setOpen(true)}
-        >
-          <Trash className="h-4 w-4" />
-        </Button>
+       
       </div>
       <Separator />
       <Form {...form}>

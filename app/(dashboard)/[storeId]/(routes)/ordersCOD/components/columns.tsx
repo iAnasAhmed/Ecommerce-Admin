@@ -12,12 +12,46 @@ export type OrderCodColumn = {
   totalPrice: number;
   products: string;
   createdAt: string;
+  floor: number;
+  apartment: number;
+  building: string;
 };
 
 export const columns: ColumnDef<OrderCodColumn>[] = [
   {
+    accessorKey: "fullName",
+    header: "Full Name",
+  },
+  {
+    accessorKey: "city",
+    header: "City",
+  },
+  {
+    accessorKey: "address",
+    header: "Address",
+  },
+
+  {
+    accessorKey: "phoneNumber",
+    header: "Phone Number",
+  },
+  {
+    accessorKey: "building",
+    header: "Building",
+  },
+  {
+    accessorKey: "floor",
+    header: "Floor",
+  },
+
+  {
+    accessorKey: "apartment",
+    header: "Apartment",
+  },
+
+  {
     accessorKey: "products",
-    header: "Products",
+    header: "Purchased Products",
   },
   {
     accessorKey: "quantity",
@@ -31,22 +65,5 @@ export const columns: ColumnDef<OrderCodColumn>[] = [
   {
     accessorKey: "createdAt",
     header: "Created at",
-  },
-  {
-    accessorKey: "fullName",
-    header: "Full Name",
-  },
-
-  {
-    accessorKey: "address",
-    header: "address",
-  },
-  {
-    accessorKey: "city",
-    header: "City",
-  },
-  {
-    accessorKey: "phoneNumber",
-    header: "Phone",
   },
 ];
