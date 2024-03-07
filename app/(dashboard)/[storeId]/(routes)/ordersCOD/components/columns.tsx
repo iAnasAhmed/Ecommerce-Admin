@@ -15,6 +15,7 @@ export type OrderCodColumn = {
   floor: number;
   apartment: number;
   building: string;
+  discountPercentage: number;
 };
 
 export const columns: ColumnDef<OrderCodColumn>[] = [
@@ -61,6 +62,11 @@ export const columns: ColumnDef<OrderCodColumn>[] = [
   {
     accessorKey: "totalPrice",
     header: "Total price ",
+  },
+  {
+    accessorKey: "discountPercentage",
+    header: "Discount ",
+    
   },
   {
     accessorKey: "createdAt",

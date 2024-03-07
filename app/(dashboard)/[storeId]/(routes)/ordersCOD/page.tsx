@@ -38,6 +38,7 @@ const OrdersCodPage = async ({ params }: { params: { storeId: string } }) => {
       floor: item.floor,
       building: item.building,
       apartment: item.apartment,
+      discountPercentage: item.discountPercentage,
 
       fullName: item.fullName,
       country: item.country,
