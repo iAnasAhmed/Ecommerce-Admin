@@ -8,7 +8,9 @@ export type OrderCodColumn = {
   fullName: string;
   city: string;
   address: string;
+  region: string;
   phoneNumber: string;
+  whatsPhoneNumber: string;
   totalPrice: number;
   products: string;
   createdAt: string;
@@ -24,9 +26,14 @@ export const columns: ColumnDef<OrderCodColumn>[] = [
     header: "Full Name",
   },
   {
+    accessorKey: "region",
+    header: "Region",
+  },
+  {
     accessorKey: "city",
     header: "City",
   },
+
   {
     accessorKey: "address",
     header: "Address",
@@ -35,6 +42,10 @@ export const columns: ColumnDef<OrderCodColumn>[] = [
   {
     accessorKey: "phoneNumber",
     header: "Phone Number",
+  },
+  {
+    accessorKey: "whatsPhoneNumber",
+    header: "Whatsapp Number",
   },
   {
     accessorKey: "building",
@@ -66,7 +77,7 @@ export const columns: ColumnDef<OrderCodColumn>[] = [
   {
     accessorKey: "discountPercentage",
     header: "Discount ",
-    
+
   },
   {
     accessorKey: "createdAt",

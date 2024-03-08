@@ -1,7 +1,6 @@
 import { format } from "date-fns";
 
 import prismadb from "@/lib/prismadb";
-import { getFormatter } from "@/lib/utils";
 
 import { OrderCodColumn } from "./components/columns";
 import { OrderCodClient } from "./components/client";
@@ -24,8 +23,6 @@ const OrdersCodPage = async ({ params }: { params: { storeId: string } }) => {
   });
 
   const formattedOrders: OrderCodColumn[] = orderCods.map((item) => {
-
-
     return {
       id: item.id,
       city: item.city,
@@ -39,13 +36,14 @@ const OrdersCodPage = async ({ params }: { params: { storeId: string } }) => {
       building: item.building,
       apartment: item.apartment,
       discountPercentage: item.discountPercentage,
-
+      whatsPhoneNumber: item.whatsPhoneNumber.toString(),
+      region: item.region,
       fullName: item.fullName,
       country: item.country,
       products: item.orderItems
         .map((orderItem) => orderItem.product.name)
         .join(", "),
-        totalPrice: parseFloat(item.totalPrice.toString()),
+      totalPrice: parseFloat(item.totalPrice.toString()),
 
       createdAt: format(item.createdAt, "MMMM do, yyyy"),
     };

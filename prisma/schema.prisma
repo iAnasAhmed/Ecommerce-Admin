@@ -103,7 +103,9 @@ model OrderCod {
   country            String      @default("")
   city               String      @default("")
   address            String      @default("")
+  region             String      @default("")
   phoneNumber        Decimal
+  whatsPhoneNumber   Decimal     @default(1)
   apartment          Int         @default(1)
   floor              Int         @default(1)
   building           String      @default("")
