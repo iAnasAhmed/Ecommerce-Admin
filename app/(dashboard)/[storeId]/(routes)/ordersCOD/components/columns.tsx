@@ -75,22 +75,16 @@ export const columns: ColumnDef<OrderCodColumn>[] = [
   },
   {
     accessorKey: "originalTotalPrice",
-    header: "Total price without promo",
+    header: "Original Price",
   },
   {
     accessorKey: "totalPrice",
-    header: "Total price",
+    header: "Price with promo",
   },
-
   {
     accessorKey: "savings",
     header: "Saved Value",
   },
-  {
-    accessorKey: "deliveryFee",
-    header: "Delivery",
-  },
-
   {
     accessorKey: "appliedPromoCode",
     header: "Promo Code",
@@ -99,6 +93,11 @@ export const columns: ColumnDef<OrderCodColumn>[] = [
     accessorKey: "discountPercentage",
     header: "Discount ",
   },
+  {
+    accessorKey: "deliveryFee",
+    header: "Delivery",
+  },
+
   {
     accessorKey: "createdAt",
     header: "Created at",
