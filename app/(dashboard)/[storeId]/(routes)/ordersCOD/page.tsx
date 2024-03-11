@@ -44,7 +44,10 @@ const OrdersCodPage = async ({ params }: { params: { storeId: string } }) => {
         .map((orderItem) => orderItem.product.name)
         .join(", "),
       totalPrice: parseFloat(item.totalPrice.toString()),
-
+      deliveryFee: parseFloat(item.deliveryFee.toString()),
+      originalTotalPrice: parseFloat(item.originalTotalPrice.toString()),
+      savings: parseFloat(item.savings.toString()),
+      appliedPromoCode: item.appliedPromoCode,
       createdAt: format(item.createdAt, "MMMM do, yyyy"),
     };
   });

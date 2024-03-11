@@ -106,6 +106,10 @@ model OrderCod {
   region             String      @default("")
   phoneNumber        Decimal
   whatsPhoneNumber   Decimal     @default(1)
+  appliedPromoCode   String      @default("")
+  deliveryFee        Decimal     @default(1)
+  originalTotalPrice Decimal     @default(1)
+  savings            Decimal     @default(1)
   apartment          Int         @default(1)
   floor              Int         @default(1)
   building           String      @default("")

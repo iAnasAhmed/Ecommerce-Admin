@@ -32,6 +32,10 @@ export async function POST(
     totalPrice,
     region,
     discountPercentage,
+    appliedPromoCode,
+    deliveryFee,
+    originalTotalPrice,
+    savings,
   } = await req.json();
 
   if (
@@ -49,7 +53,11 @@ export async function POST(
     !building ||
     !apartment ||
     !email ||
-    !discountPercentage
+    !discountPercentage ||
+    !appliedPromoCode ||
+    !deliveryFee ||
+    !originalTotalPrice ||
+    !savings
   ) {
     return new NextResponse(
       "All fields are required and product ids and quantities must match",
@@ -95,6 +103,10 @@ export async function POST(
       building: building,
       totalPrice: totalPrice,
       discountPercentage: discountPercentage,
+      appliedPromoCode: appliedPromoCode,
+      deliveryFee: deliveryFee,
+      originalTotalPrice: originalTotalPrice,
+      savings: savings,
     },
   });
 
