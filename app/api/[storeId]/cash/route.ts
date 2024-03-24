@@ -53,12 +53,8 @@ export async function POST(
     !building ||
     !apartment ||
     !email ||
-    !discountPercentage ||
-    !appliedPromoCode ||
     !deliveryFee ||
-    !originalTotalPrice ||
-    !savings
-  ) {
+    !originalTotalPrice  ) {
     return new NextResponse(
       "All fields are required and product ids and quantities must match",
       { status: 400 }
