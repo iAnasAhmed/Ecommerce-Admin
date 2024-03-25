@@ -108,9 +108,7 @@ export async function GET(
         storeId: params.storeId,
         categoryId,
         colorId,
-
         isFeatured: isFeatured ? true : undefined,
-        isArchived: false,
       },
       include: {
         images: true,
