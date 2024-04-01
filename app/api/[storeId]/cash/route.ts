@@ -54,7 +54,8 @@ export async function POST(
     !apartment ||
     !email ||
     !deliveryFee ||
-    !originalTotalPrice  ) {
+    !originalTotalPrice
+  ) {
     return new NextResponse(
       "All fields are required and product ids and quantities must match",
       { status: 400 }
@@ -73,6 +74,28 @@ export async function POST(
     return new NextResponse("One or more product IDs are invalid", {
       status: 400,
     });
+  }
+  for (let i = 0; i < productIds.length; i++) {
+    const productId = productIds[i];
+    const quantity = quantities[i];
+
+    const product = await prismadb.product.findUnique({
+      where: { id: productId },
+    });
+
+    if (product) {
+      const newStock = product.stock - quantity;
+
+      await prismadb.product.update({
+        where: { id: productId },
+        data: {
+          stock: newStock,
+          isArchived: newStock === 0,
+        },
+      });
+    } else {
+      console.log(`Product with ID ${productId} not found`);
+    }
   }
 
   const orderCod = await prismadb.orderCod.create({
@@ -105,7 +128,7 @@ export async function POST(
       savings: savings,
     },
   });
-
+ 
   const message = `Order placed successfully!`;
   return NextResponse.json({ message }, { headers: corsHeaders });
 }

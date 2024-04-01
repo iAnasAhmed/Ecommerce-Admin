@@ -33,6 +33,7 @@ const ProductsPage = async ({
     priceAED: getFormatter('AED').format(item.priceAED.toNumber()),
     category: item.category.name,
     color: item.color.value,
+    stock: item.stock,
     createdAt: format(item.createdAt, 'MMMM do, yyyy'),
   }));
 

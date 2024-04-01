@@ -12,9 +12,14 @@ const ProductPage = async ({
       id: params.productId,
     },
     include: {
-      images: true,
+      images: {
+        orderBy: {
+          createdAt: 'asc', 
+        },
+      },
     },
   });
+
 
   const categories = await prismadb.category.findMany({
     where: {
