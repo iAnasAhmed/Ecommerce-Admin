@@ -36,6 +36,7 @@ export async function POST(
     deliveryFee,
     originalTotalPrice,
     savings,
+    notes,
   } = await req.json();
 
   if (
@@ -54,7 +55,8 @@ export async function POST(
     !apartment ||
     !email ||
     !deliveryFee ||
-    !originalTotalPrice
+    !originalTotalPrice ||
+    !notes
   ) {
     return new NextResponse(
       "All fields are required and product ids and quantities must match",
@@ -126,9 +128,10 @@ export async function POST(
       deliveryFee: deliveryFee,
       originalTotalPrice: originalTotalPrice,
       savings: savings,
+      notes: notes,
     },
   });
- 
+
   const message = `Order placed successfully!`;
   return NextResponse.json({ message }, { headers: corsHeaders });
 }
