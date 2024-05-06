@@ -27,6 +27,7 @@ export type OrderCodColumn = {
 };
 
 export const columns: ColumnDef<OrderCodColumn>[] = [
+
   {
     accessorKey: "fullName",
     header: "Full Name",
@@ -111,6 +112,10 @@ export const columns: ColumnDef<OrderCodColumn>[] = [
     accessorKey: "createdAt",
     header: "Created at",
 
+  },
+  {
+    accessorKey: "id",
+    header: "Order ID",
   },
 
 ];

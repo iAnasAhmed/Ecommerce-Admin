@@ -132,6 +132,6 @@ export async function POST(
     },
   });
 
-  const message = `Order placed successfully!`;
-  return NextResponse.json({ message }, { headers: corsHeaders });
+  return NextResponse.json({ totalPrice, orderId: orderCod.id }, { headers: corsHeaders });
+
 }
