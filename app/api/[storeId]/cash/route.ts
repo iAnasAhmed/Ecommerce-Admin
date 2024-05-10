@@ -50,9 +50,11 @@ export async function POST(
     !city ||
     !region ||
     !address ||
-    !floor ||
+    floor === null ||
+    floor === undefined ||
     !building ||
-    !apartment ||
+    apartment === null ||
+    apartment === undefined ||
     !email ||
     !deliveryFee ||
     !originalTotalPrice ||
@@ -132,6 +134,8 @@ export async function POST(
     },
   });
 
-  return NextResponse.json({ totalPrice, orderId: orderCod.id }, { headers: corsHeaders });
-
+  return NextResponse.json(
+    { totalPrice, orderId: orderCod.id },
+    { headers: corsHeaders }
+  );
 }
