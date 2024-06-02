@@ -106,12 +106,13 @@ export async function POST(
     data: {
       storeId: params.storeId,
       orderItems: {
-        create: productIds.map((productId: string) => ({
+        create: productIds.map((productId: string, index: number) => ({
           product: {
             connect: {
               id: productId,
             },
           },
+          quantity: quantities[index],
         })),
       },
       fullName: fullName,
