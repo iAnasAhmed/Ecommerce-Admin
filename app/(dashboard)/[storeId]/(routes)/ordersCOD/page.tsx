@@ -27,10 +27,9 @@ const OrdersCodPage = async ({ params }: { params: { storeId: string } }) => {
       id: item.id,
       city: item.city,
       phoneNumber: item.phoneNumber.toString(),
-      quantity: item.orderItems.reduce(
-        (total, orderItem) => total + orderItem.quantity,
-        0
-      ),
+      quantity: item.orderItems
+        .map(orderItem => `${orderItem.product.name} x ${orderItem.quantity}`)
+        .join(", "),
       address: item.address,
       notes: item.notes,
       email: item.email,

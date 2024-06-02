@@ -4,7 +4,7 @@ import { ColumnDef } from "@tanstack/react-table";
 
 export type OrderCodColumn = {
   id: string;
-  quantity: number;
+  quantity: string;
   fullName: string;
   city: string;
   address: string;
