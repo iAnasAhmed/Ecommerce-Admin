@@ -6,10 +6,9 @@ interface GraphData {
 }
 
 export const getGraphRevenue = async (storeId: string): Promise<GraphData[]> => {
-  const paidOrders = await prismadb.order.findMany({
+  const paidOrders = await prismadb.orderCod.findMany({
     where: {
       storeId,
-      isPaid: true,
     },
     include: {
       orderItems: {
@@ -28,7 +27,7 @@ export const getGraphRevenue = async (storeId: string): Promise<GraphData[]> => 
     let revenueForOrder = 0;
 
     for (const item of order.orderItems) {
-      revenueForOrder += item.product.priceAED.toNumber();
+      revenueForOrder += item.product.priceEGP.toNumber();
     }
 
     // Adding the revenue for this order to the respective month
