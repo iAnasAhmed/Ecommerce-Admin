@@ -21,6 +21,8 @@ export async function POST(
       images,
       isFeatured,
       isArchived,
+      stock,
+
     } = body;
 
     if (!userId) {
@@ -38,6 +40,12 @@ export async function POST(
     if (!priceAED) {
       return new NextResponse("Price in AED is required", { status: 400 });
     }
+
+    if (!stock) {
+      return new NextResponse("Stock in Egypt is required", { status: 400 });
+    }
+
+
     if (!priceEGP) {
       return new NextResponse("Price in EGP is required", { status: 400 });
     }
@@ -73,10 +81,13 @@ export async function POST(
         isArchived,
         categoryId,
         colorId,
+        stock,
         storeId: params.storeId,
         images: {
           createMany: {
-            data: images.map((image: { url: string, primary: boolean }) => image),
+            data: images.map(
+              (image: { url: string; primary: boolean }) => image
+            ),
           },
         },
       },
@@ -98,6 +109,7 @@ export async function GET(
     const categoryId = searchParams.get("categoryId") || undefined;
     const colorId = searchParams.get("colorId") || undefined;
     const isFeatured = searchParams.get("isFeatured");
+    const sortByPrice = searchParams.get("sortByPrice");
 
     if (!params.storeId) {
       return new NextResponse("Store id is required", { status: 400 });
@@ -116,7 +128,7 @@ export async function GET(
         color: true,
       },
       orderBy: {
-        createdAt: "desc",
+        priceEGP: searchParams.get("sortByPrice") === "desc" ? "desc" : "asc",
       },
     });
 
