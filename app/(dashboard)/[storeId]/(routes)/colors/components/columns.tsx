@@ -9,6 +9,8 @@ export type ColorColumn = {
   name: string;
   value: string;
   createdAt: string;
+  stock: number;
+  stockAED: number;
 }
 
 export const columns: ColumnDef<ColorColumn>[] = [
@@ -25,6 +27,14 @@ export const columns: ColumnDef<ColorColumn>[] = [
         <div className="h-6 w-6 rounded-full border" style={{ backgroundColor: row.original.value }} />
       </div>
     )
+  },
+  {
+    accessorKey: "stock",
+    header: "Stock Egypt",
+  },
+  {
+    accessorKey: "stockAED",
+    header: "Stock UAE",
   },
   {
     accessorKey: "createdAt",

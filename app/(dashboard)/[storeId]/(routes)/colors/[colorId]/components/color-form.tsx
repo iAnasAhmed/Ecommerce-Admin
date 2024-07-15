@@ -29,6 +29,8 @@ const formSchema = z.object({
   value: z.string().min(4).max(9).regex(/^#/, {
     message: 'String must be a valid hex code'
   }),
+  stock: z.coerce.number().min(1),
+  stockAED: z.coerce.number().min(1),
 });
 
 type ColorFormValues = z.infer<typeof formSchema>
@@ -143,6 +145,42 @@ export const ColorForm: React.FC<ColorFormProps> = ({
                         style={{ backgroundColor: field.value }}
                       />
                     </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="stock"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Product Stock Egypt</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="number"
+                      disabled={loading}
+                      placeholder="0"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="stockAED"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Product Stock UAE</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="number"
+                      disabled={loading}
+                      placeholder="0"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

@@ -14,7 +14,8 @@ export type ProductColumn = {
   createdAt: string;
   isFeatured: boolean;
   isArchived: boolean;
-  stock: number;
+
+
 }
 
 export const columns: ColumnDef<ProductColumn>[] = [
@@ -38,10 +39,7 @@ export const columns: ColumnDef<ProductColumn>[] = [
     accessorKey: "priceAED",
     header: "Price In AED",
   },
-  {
-    accessorKey: "stock",
-    header: "Stock",
-  },
+  
   {
     accessorKey: "category",
     header: "Category",

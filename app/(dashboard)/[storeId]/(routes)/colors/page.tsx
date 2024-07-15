@@ -24,6 +24,8 @@ const ColorsPage = async ({
     name: item.name,
     value: item.value,
     createdAt: format(item.createdAt, 'MMMM do, yyyy'),
+    stock: item.stock,
+    stockAED: item.stockAED,
   }));
 
   return (

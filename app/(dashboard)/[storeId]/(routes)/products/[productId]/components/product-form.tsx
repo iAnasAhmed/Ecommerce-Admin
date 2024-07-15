@@ -39,7 +39,7 @@ const formSchema = z.object({
   images: z.object({ url: z.string() }).array(),
   priceEGP: z.coerce.number().min(1),
   priceAED: z.coerce.number().min(1),
-  stock: z.coerce.number().min(1),
+  
   categoryId: z.string().min(1),
   colorId: z.string().min(1),
   isFeatured: z.boolean().default(false).optional(),
@@ -233,24 +233,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
                 </FormItem>
               )}
             />
-            <FormField
-              control={form.control}
-              name="stock"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Product Stock</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="number"
-                      disabled={loading}
-                      placeholder="0"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+
             <FormField
               control={form.control}
               name="categoryId"

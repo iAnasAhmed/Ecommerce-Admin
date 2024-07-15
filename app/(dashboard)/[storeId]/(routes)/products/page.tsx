@@ -6,22 +6,18 @@ import { getFormatter } from "@/lib/utils";
 import { ProductsClient } from "./components/client";
 import { ProductColumn } from "./components/columns";
 
-const ProductsPage = async ({
-  params
-}: {
-  params: { storeId: string }
-}) => {
+const ProductsPage = async ({ params }: { params: { storeId: string } }) => {
   const products = await prismadb.product.findMany({
     where: {
-      storeId: params.storeId
+      storeId: params.storeId,
     },
     include: {
       category: true,
       color: true,
     },
     orderBy: {
-      createdAt: 'desc'
-    }
+      createdAt: "desc",
+    },
   });
 
   const formattedProducts: ProductColumn[] = products.map((item) => ({
@@ -29,12 +25,14 @@ const ProductsPage = async ({
     name: item.name,
     isFeatured: item.isFeatured,
     isArchived: item.isArchived,
-    priceEGP: getFormatter('EGP').format(item.priceEGP.toNumber()),
-    priceAED: getFormatter('AED').format(item.priceAED.toNumber()),
+    priceEGP: getFormatter("EGP").format(item.priceEGP.toNumber()),
+    priceAED: getFormatter("AED").format(item.priceAED.toNumber()),
     category: item.category.name,
     color: item.color.value,
-    stock: item.stock,
-    createdAt: format(item.createdAt, 'MMMM do, yyyy'),
+    stock: item.color.stock,
+    stockAED: item.color.stockAED,
+
+    createdAt: format(item.createdAt, "MMMM do, yyyy"),
   }));
 
   return (
