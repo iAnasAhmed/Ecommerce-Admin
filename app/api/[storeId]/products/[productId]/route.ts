@@ -97,8 +97,7 @@ export async function PATCH(
       categoryId,
       images,
       colorId,
-      isFeatured,
-      isArchived,
+
     } = body;
 
     const existingProduct = await prismadb.product.findUnique({
@@ -123,9 +122,8 @@ export async function PATCH(
         priceAED,
         categoryId,
         colorId,
-        isFeatured,
-        isArchived,
-       
+        
+
       },
     });
 

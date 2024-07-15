@@ -19,8 +19,7 @@ export async function POST(
       categoryId,
       colorId,
       images,
-      isFeatured,
-      isArchived,
+
     } = body;
 
     if (!userId) {
@@ -69,8 +68,7 @@ export async function POST(
         name,
         priceEGP,
         priceAED,
-        isFeatured,
-        isArchived,
+
         categoryId,
         colorId,
         storeId: params.storeId,
@@ -111,7 +109,8 @@ export async function GET(
         storeId: params.storeId,
         categoryId,
         colorId,
-        isFeatured: isFeatured ? true : undefined,
+        color: isFeatured ? { isFeatured: true } : undefined,
+
       },
       include: {
         images: true,

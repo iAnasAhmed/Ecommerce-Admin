@@ -26,6 +26,8 @@ const ColorsPage = async ({
     createdAt: format(item.createdAt, 'MMMM do, yyyy'),
     stock: item.stock,
     stockAED: item.stockAED,
+    isFeatured: item.isFeatured,
+    isArchived: item.isArchived,
   }));
 
   return (

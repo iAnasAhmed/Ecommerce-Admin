@@ -72,6 +72,9 @@ export async function POST(
         in: productIds,
       },
     },
+    include: {
+      color: true,
+    },
   });
 
   if (products.length !== productIds.length) {
@@ -79,26 +82,33 @@ export async function POST(
       status: 400,
     });
   }
+
   for (let i = 0; i < productIds.length; i++) {
     const productId = productIds[i];
     const quantity = quantities[i];
 
-    const product = await prismadb.product.findUnique({
-      where: { id: productId },
-    });
+    const product = products.find((p) => p.id === productId);
 
-    if (product) {
-      const newStock = product.stock - quantity;
+    if (product && product.color) {
+      const newStock = product.color.stock - quantity;
 
-      await prismadb.product.update({
-        where: { id: productId },
+      await prismadb.color.update({
+        where: { id: product.color.id },
         data: {
           stock: newStock,
-          isArchived: newStock === 0,
         },
       });
+
+      if (newStock === 0) {
+        await prismadb.color.update({
+          where: { id: productId },
+          data: {
+            isArchived: true,
+          },
+        });
+      }
     } else {
-      console.log(`Product with ID ${productId} not found`);
+      console.log(`Product or color with ID ${productId} not found`);
     }
   }
 

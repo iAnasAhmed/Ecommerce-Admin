@@ -73,7 +73,8 @@ export async function PATCH(
 
     const body = await req.json();
 
-    const { name, value, stock } = body;
+    const { name, value, stock,    isFeatured,
+      isArchived, } = body;
 
     if (!userId) {
       return new NextResponse("Unauthenticated", { status: 403 });
@@ -112,7 +113,8 @@ export async function PATCH(
         name,
         value,
         stock,
-
+        isFeatured,
+        isArchived,
       },
     });
 

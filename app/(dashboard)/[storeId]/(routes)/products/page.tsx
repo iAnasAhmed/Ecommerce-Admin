@@ -23,15 +23,15 @@ const ProductsPage = async ({ params }: { params: { storeId: string } }) => {
   const formattedProducts: ProductColumn[] = products.map((item) => ({
     id: item.id,
     name: item.name,
-    isFeatured: item.isFeatured,
-    isArchived: item.isArchived,
+
     priceEGP: getFormatter("EGP").format(item.priceEGP.toNumber()),
     priceAED: getFormatter("AED").format(item.priceAED.toNumber()),
     category: item.category.name,
     color: item.color.value,
     stock: item.color.stock,
     stockAED: item.color.stockAED,
-
+    isFeatured: item.color.isFeatured,
+    isArchived: item.color.isArchived,
     createdAt: format(item.createdAt, "MMMM do, yyyy"),
   }));
 

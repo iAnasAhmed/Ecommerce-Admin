@@ -12,8 +12,7 @@ export type ProductColumn = {
   category: string;
   color: string;
   createdAt: string;
-  isFeatured: boolean;
-  isArchived: boolean;
+
 
 
 }
@@ -23,14 +22,7 @@ export const columns: ColumnDef<ProductColumn>[] = [
     accessorKey: "name",
     header: "Name",
   },
-  {
-    accessorKey: "isArchived",
-    header: "Archived",
-  },
-  {
-    accessorKey: "isFeatured",
-    header: "Featured",
-  },
+  
   {
     accessorKey: "priceEGP",
     header: "Price In Egypt",
@@ -39,7 +31,7 @@ export const columns: ColumnDef<ProductColumn>[] = [
     accessorKey: "priceAED",
     header: "Price In AED",
   },
-  
+
   {
     accessorKey: "category",
     header: "Category",
