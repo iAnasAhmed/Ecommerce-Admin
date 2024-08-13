@@ -23,7 +23,6 @@ export const Modal: React.FC<ModalProps> = ({
       onClose();
     }
   };
-
   return (
     <Dialog open={isOpen} onOpenChange={onChange}>
       <DialogContent>
