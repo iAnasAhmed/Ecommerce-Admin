@@ -10,8 +10,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "Ayat Fahiem Cosemetics App",
-  description: "Ayat Fahiem Cosemetics App",
+  title: "AF Dashboard App",
+  description: "AF Dashboard App",
 };
 
 export default function RootLayout({
