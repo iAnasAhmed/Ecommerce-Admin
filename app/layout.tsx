@@ -19,7 +19,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  
+
   return (
     <ClerkProvider
       appearance={{
@@ -27,6 +27,7 @@ export default function RootLayout({
           footer: "hidden",
         },
       }}
+      
     >
       <html lang="en">
         <body className={inter.className}>
