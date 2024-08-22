@@ -27,7 +27,6 @@ export default function RootLayout({
           footer: "hidden",
         },
       }}
-      
     >
       <html lang="en">
         <body className={inter.className}>
