@@ -14,6 +14,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
   Form,
+  FormDescription,
+
   FormControl,
   FormField,
   FormItem,
@@ -31,13 +33,15 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import ImageUpload from "@/components/ui/image-upload";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const formSchema = z.object({
   name: z.string().min(1),
   images: z.object({ url: z.string() }).array(),
   priceEGP: z.coerce.number().min(1),
   priceAED: z.coerce.number().min(1),
-
+  isBestSeller: z.boolean().default(false).optional(),
+  isPromo: z.boolean().default(false).optional(),
   categoryId: z.string().min(1),
   colorId: z.string().min(1),
 
@@ -82,6 +86,8 @@ export const ProductForm: React.FC<ProductFormProps> = ({
     }
   : {
       name: "",
+      isPromo: false,
+      isBestSeller: false,
       images: [],
       categoryId: "",
       colorId: "",
@@ -295,7 +301,46 @@ export const ProductForm: React.FC<ProductFormProps> = ({
                 </FormItem>
               )}
             />
-
+ <FormField
+              control={form.control}
+              name="isBestSeller"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  </FormControl>
+                  <div className="space-y-1 leading-none">
+                    <FormLabel>Best Seller</FormLabel>
+                    <FormDescription>
+                      This product will appear on the Best Seller Section.
+                    </FormDescription>
+                  </div>
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="isPromo"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  </FormControl>
+                  <div className="space-y-1 leading-none">
+                    <FormLabel>Promo</FormLabel>
+                    <FormDescription>
+                    This product will appear on the Promo Section.
+                    </FormDescription>
+                  </div>
+                </FormItem>
+              )}
+            />
           </div>
           <Button disabled={loading} className="ml-auto" type="submit">
             {action}

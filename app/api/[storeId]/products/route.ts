@@ -19,6 +19,8 @@ export async function POST(
       categoryId,
       colorId,
       images,
+      isBestSeller,
+      isPromo,
 
     } = body;
 
@@ -68,7 +70,8 @@ export async function POST(
         name,
         priceEGP,
         priceAED,
-
+        isBestSeller,
+        isPromo,
         categoryId,
         colorId,
         storeId: params.storeId,
