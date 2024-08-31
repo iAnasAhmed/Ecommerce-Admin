@@ -68,9 +68,11 @@ model Product {
   priceEGP   Decimal
   priceAED   Decimal
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  quantity  Int      @default(1)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  quantity     Int      @default(1)
+  isBestSeller Boolean  @default(false)
+  isPromo      Boolean  @default(false)
 
   @@index([storeId])
   @@index([categoryId])
