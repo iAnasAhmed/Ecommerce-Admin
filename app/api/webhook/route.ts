@@ -26,7 +26,6 @@ export async function POST(req: Request) {
   const address = session?.customer_details?.address;
 
   const addressComponents = [
-    
     address?.line1,
     address?.line2,
     address?.city,
