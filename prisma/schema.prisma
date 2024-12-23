@@ -137,6 +137,7 @@ model OrderCod {
   discountPercentage Int         @default(1)
   createdAt          DateTime    @default(now())
   updatedAt          DateTime    @updatedAt
+  instaPay           Boolean     @default(false)
 
   @@index([storeId])
 }

@@ -1,7 +1,5 @@
 import { format } from "date-fns";
-
 import prismadb from "@/lib/prismadb";
-
 import { OrderCodColumn } from "./components/columns";
 import { OrderCodClient } from "./components/client";
 
@@ -41,6 +39,7 @@ const OrdersCodPage = async ({ params }: { params: { storeId: string } }) => {
       region: item.region,
       fullName: item.fullName,
       country: item.country,
+      instaPay: item.instaPay,
       products: item.orderItems
         .map((orderItem) => orderItem.product.name)
         .join(", "),

@@ -24,6 +24,7 @@ export type OrderCodColumn = {
   savings: number;
   email: string;
   notes: string;
+  instaPay: boolean;
 };
 
 export const columns: ColumnDef<OrderCodColumn>[] = [
@@ -90,6 +91,10 @@ export const columns: ColumnDef<OrderCodColumn>[] = [
   {
     accessorKey: "totalPrice",
     header: "Price with promo",
+  },
+  {
+    accessorKey: "instaPay",
+    header: "Paid by instapay",
   },
   {
     accessorKey: "savings",

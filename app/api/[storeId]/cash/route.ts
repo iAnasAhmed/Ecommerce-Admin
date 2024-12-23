@@ -37,6 +37,7 @@ export async function POST(
     originalTotalPrice,
     savings,
     notes,
+    instaPay,
   } = await req.json();
 
   if (
@@ -57,8 +58,7 @@ export async function POST(
     apartment === undefined ||
     !email ||
     !deliveryFee ||
-    !originalTotalPrice ||
-    !notes
+    !originalTotalPrice
   ) {
     return new NextResponse(
       "All fields are required and product ids and quantities must match",
@@ -142,6 +142,8 @@ export async function POST(
       originalTotalPrice: originalTotalPrice,
       savings: savings,
       notes: notes,
+      instaPay: instaPay,
+
     },
   });
 
